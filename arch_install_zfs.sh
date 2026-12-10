@@ -775,7 +775,6 @@ Description=Mount ${HOST}
 Wants=network-online.target
 After=network-online.target zfs.target
 Before=remote-fs.target
-RequiresMountsFor=/mnt
 
 [Mount]
 What=${IP}:/mnt/${HOST}
@@ -903,7 +902,7 @@ zfs list -H -o name,mountpoint,canmount,atime,relatime,devices,exec,readonly,set
 encroot,keylocation,org.openzfs.systemd:requires,org.openzfs.systemd:requires-mounts-for,\
 org.openzfs.systemd:before,org.openzfs.systemd:after,org.openzfs.systemd:wanted-by,\
 org.openzfs.systemd:required-by,org.openzfs.systemd:nofail,org.openzfs.systemd:ignore\
- | sed -e 's|/mnt/|/|g' -e 's|/mnt$|/|g' > /etc/zfs/zfs-list.cache/zroot
+ | sed -e 's|/mnt/|/|g' -e 's|\t/mnt\t|\t/\t|' > /etc/zfs/zfs-list.cache/zroot
 
 CHROOT_EOF
 chmod +x /mnt/root/setup-chroot.sh
